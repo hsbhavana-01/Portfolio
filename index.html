@@ -5,280 +5,255 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>H S Bhavana | Portfolio</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
 
 <style>
-body {
-  margin: 0;
-  font-family: 'Poppins', sans-serif;
-  background: #0f172a;
-  color: white;
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;}
+
+body{
+  background:#0f172a;
+  color:white;
+  overflow-x:hidden;
 }
 
 /* Cursor Glow */
-.cursor {
-  position: fixed;
-  width: 15px;
-  height: 15px;
-  background: #38bdf8;
-  border-radius: 50%;
-  pointer-events: none;
-  box-shadow: 0 0 20px #38bdf8, 0 0 40px #38bdf8;
+.cursor{
+  width:20px;height:20px;
+  border-radius:50%;
+  background:#38bdf8;
+  position:fixed;
+  pointer-events:none;
+  mix-blend-mode:difference;
 }
 
-/* Navbar */
-header {
-  display: flex;
-  justify-content: space-between;
-  padding: 15px 40px;
-  position: fixed;
-  width: 100%;
-  background: rgba(0,0,0,0.6);
-  backdrop-filter: blur(10px);
-  z-index: 1000;
+/* Header */
+header{
+  position:fixed;
+  width:100%;
+  padding:15px 50px;
+  display:flex;
+  justify-content:space-between;
+  background:rgba(0,0,0,0.7);
+  z-index:1000;
 }
 
-header a {
-  color: white;
-  margin-left: 20px;
-  text-decoration: none;
+header a{
+  color:white;
+  margin-left:20px;
+  text-decoration:none;
 }
 
-header a:hover {
-  color: #38bdf8;
+section{padding:100px 50px;}
+
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
 }
 
-/* Hero */
-.hero {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
-/* Button */
-.btn {
-  padding: 10px 20px;
-  margin-top: 15px;
-  border: none;
-  background: #38bdf8;
-  cursor: pointer;
-  border-radius: 8px;
-  transition: 0.3s;
-}
-
-.btn:hover {
-  transform: scale(1.1);
-}
-
-/* Sections */
-section {
-  padding: 80px 40px;
-  text-align: center;
+.btn{
+  margin-top:20px;
+  padding:10px 20px;
+  background:#38bdf8;
+  border:none;
+  cursor:pointer;
 }
 
 /* Cards */
-.projects {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+.skills,.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
 }
 
-.card {
-  background: rgba(255,255,255,0.05);
-  margin: 10px;
-  padding: 20px;
-  border-radius: 15px;
-  width: 250px;
-  transition: 0.3s;
-  cursor: pointer;
+.card{
+  background:#1e293b;
+  padding:20px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
 }
 
-.card:hover {
-  transform: translateY(-10px) scale(1.05);
+.card:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px #38bdf8;
 }
 
 /* Modal */
-.modal {
-  display: none;
-  position: fixed;
-  z-index: 2000;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.8);
+.modal{
+  display:none;
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.8);
+  justify-content:center;
+  align-items:center;
 }
 
-.modal-content {
-  background: #1e293b;
-  margin: 10% auto;
-  padding: 20px;
-  width: 70%;
-  border-radius: 10px;
+.modal-content{
+  background:#1e293b;
+  padding:30px;
+  border-radius:10px;
+  max-width:500px;
 }
 
-.close {
-  float: right;
-  font-size: 25px;
-  cursor: pointer;
+/* Contact */
+.contact a{
+  display:block;
+  margin:10px 0;
+  color:#38bdf8;
 }
 </style>
 </head>
 
 <body>
 
-<div class="cursor"></div>
+<div class="cursor" id="cursor"></div>
 
 <header>
   <h2>Bhavana</h2>
   <div>
     <a href="#about">About</a>
+    <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
     <a href="#certificates">Certificates</a>
-    <a href="#achievements">Achievements</a>
-    <a href="#extra">Activities</a>
     <a href="#contact">Contact</a>
   </div>
 </header>
 
 <section class="hero">
-  <h1 id="typing"></h1>
-  <p>Web Developer | Problem Solver</p>
+  <h1>H S Bhavana</h1>
+  <p id="typing"></p>
 
-  <a href="resume.pdf" download>
+  <a href="resume.pdf" target="_blank">
     <button class="btn">Download Resume</button>
   </a>
 </section>
 
-<section id="about">
+<section id="about" data-aos="fade-up">
   <h2>About Me</h2>
-  <p>Computer Science student with CGPA 9.85 passionate about building modern applications.</p>
+  <p>Computer Science student (CGPA 9.85), passionate about web development and problem solving.</p>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="card">C</div>
+    <div class="card">Python</div>
+    <div class="card">Java</div>
+    <div class="card">HTML</div>
+    <div class="card">CSS</div>
+    <div class="card">JavaScript</div>
+    <div class="card">MySQL</div>
+    <div class="card">GitHub</div>
+  </div>
 </section>
 
 <section id="projects">
-  <h2>Projects</h2>
+<h2>Projects</h2>
 
-  <div class="projects">
+<div class="projects">
 
-    <div class="card" onclick="openModal('tata')">
-      <h3>Tata Data Visualization</h3>
-      <p>Virtual experience program</p>
-    </div>
+<div class="card" onclick="openModal('algo')">
+<h3>Algovision Pro Ultra</h3>
+<p>Sorting visualization tool</p>
+</div>
 
-    <div class="card" onclick="openModal('algo')">
-      <h3>Algovision Pro Ultra</h3>
-      <p>Sorting Visualizer</p>
-    </div>
+<div class="card" onclick="openModal('placement')">
+<h3>Placement Portal</h3>
+<p>Student placement management system</p>
+</div>
 
-  </div>
+<div class="card" onclick="openModal('tata')">
+<h3>TATA Data Visualization</h3>
+<p>Virtual internship project</p>
+</div>
+
+</div>
 </section>
 
 <section id="certificates">
-  <h2>Certifications</h2>
+<h2>Certifications</h2>
 
-  <div class="projects">
+<div class="skills">
 
-    <div class="card">
-      <h3>Python - Cisco</h3>
-    </div>
+<div class="card">Python Certification - Cisco</div>
+<div class="card">Generative AI - Simplilearn</div>
+<div class="card">Cybersecurity Certification</div>
 
-    <div class="card">
-      <h3>Generative AI - Simplilearn</h3>
-    </div>
-
-  </div>
+</div>
 </section>
 
-<section id="achievements">
-  <h2>Achievements</h2>
+<section id="contact" class="contact">
+<h2>Contact</h2>
 
-  <div class="projects">
+<a href="mailto:hsbhavana87@gmail.com">Email</a>
+<a href="https://github.com/hsbhavana-01" target="_blank">GitHub</a>
+<a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
 
-    <div class="card">
-      <p>Participated in Smart India Hackathon (SIH)</p>
-    </div>
-
-    <div class="card">
-      <p>Participated in Ideathon - Dayanand Sagar College</p>
-    </div>
-
-  </div>
-</section>
-
-<section id="extra">
-  <h2>Activities</h2>
-
-  <div class="projects">
-    <div class="card">
-      <p>Active in technical events and workshops</p>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <h2>Contact</h2>
-
-  <p><a href="mailto:hsbhavana87@gmail.com">Email</a></p>
-  <p><a href="https://github.com/hsbhavana-01" target="_blank">GitHub</a></p>
-  <p><a href="https://www.linkedin.com/in/h-s-bhavana-048172374" target="_blank">LinkedIn</a></p>
 </section>
 
 <!-- Modal -->
-<div id="modal" class="modal">
-  <div class="modal-content">
-    <span class="close" onclick="closeModal()">&times;</span>
-    <div id="modal-data"></div>
-  </div>
+<div class="modal" id="modal">
+<div class="modal-content" id="modal-data"></div>
 </div>
 
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script>
-
-/* Cursor */
-document.addEventListener("mousemove", e => {
-  document.querySelector(".cursor").style.left = e.clientX + "px";
-  document.querySelector(".cursor").style.top = e.clientY + "px";
-});
+AOS.init();
 
 /* Typing */
-const text = "H S Bhavana";
-let i = 0;
+const text=["Web Developer","Problem Solver","Tech Enthusiast"];
+let i=0,j=0,current="",del=false;
+
 function type(){
-  if(i < text.length){
-    document.getElementById("typing").innerHTML += text.charAt(i);
-    i++;
-    setTimeout(type, 100);
-  }
+current=text[i];
+document.getElementById("typing").textContent=current.substring(0,j);
+
+if(!del && j<current.length){j++;setTimeout(type,100);}
+else if(del && j>0){j--;setTimeout(type,50);}
+else{del=!del;if(!del)i=(i+1)%text.length;setTimeout(type,1000);}
 }
 type();
 
+/* Cursor */
+document.addEventListener("mousemove",e=>{
+document.getElementById("cursor").style.left=e.pageX+"px";
+document.getElementById("cursor").style.top=e.pageY+"px";
+});
+
 /* Modal */
 function openModal(type){
-  const data = document.getElementById("modal-data");
+let data=document.getElementById("modal-data");
 
-  if(type === "algo"){
-    data.innerHTML = `
-      <h2>Algovision Pro Ultra</h2>
-      <p>Sorting visualization tool with animations.</p>
-      <a href="https://hsbhavana-01.github.io/algovision-pro-ultra/" target="_blank">
-        <button class="btn">Live Project</button>
-      </a>
-    `;
-  }
-
-  if(type === "tata"){
-    data.innerHTML = `
-      <h2>Tata Data Visualization</h2>
-      <p>Completed virtual internship focused on data visualization and business insights.</p>
-    `;
-  }
-
-  document.getElementById("modal").style.display = "block";
+if(type==="algo"){
+data.innerHTML=`
+<h2>Algovision Pro Ultra</h2>
+<p>Sorting visualization tool with animations.</p>
+<a href="https://hsbhavana-01.github.io/algovision-pro-ultra/" target="_blank">
+<button class="btn">Live Project</button></a>`;
 }
 
-function closeModal(){
-  document.getElementById("modal").style.display = "none";
+if(type==="placement"){
+data.innerHTML=`
+<h2>Placement Portal</h2>
+<p>Web platform to manage student placements.</p>`;
 }
 
+if(type==="tata"){
+data.innerHTML=`
+<h2>TATA Data Visualization</h2>
+<p>Virtual internship project focused on data insights.</p>`;
+}
+
+document.getElementById("modal").style.display="flex";
+}
+
+document.getElementById("modal").onclick=()=>{
+document.getElementById("modal").style.display="none";
+};
 </script>
 
 </body>
